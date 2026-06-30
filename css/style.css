@@ -1,0 +1,351 @@
+/* ============================================================
+   ቋንቋ መምረጫ - በግራ ጥግ (Left Corner)
+   ============================================================ */
+
+/* ===== አኒሜሽኖች ===== */
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-40px) scale(0.9); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes slideDownLeft {
+    from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pulseGlowLeft {
+    0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.15); }
+    50% { box-shadow: 0 0 50px rgba(59, 130, 246, 0.3); }
+}
+
+@keyframes bounceInLeft {
+    0% { opacity: 0; transform: scale(0.3); }
+    50% { opacity: 1; transform: scale(1.05); }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+@keyframes spinGlobeLeft {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== የግራ ቋንቋ መያዣ ===== */
+.lang-left-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-right: 8px;
+    animation: slideInLeft 0.6s ease-out 0.1s both;
+}
+
+/* ===== የመቀየሪያ ቁልፍ ===== */
+.lang-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #1a3a7a 0%, #3b82f6 50%, #8b5cf6 100%);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+    font-family: inherit;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 20px rgba(26, 58, 122, 0.25);
+    position: relative;
+    overflow: hidden;
+    animation: pulseGlowLeft 3s ease-in-out infinite;
+}
+
+.lang-toggle-left::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.6s ease;
+}
+
+.lang-toggle-left:hover::before {
+    left: 100%;
+}
+
+.lang-toggle-left:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 40px rgba(26, 58, 122, 0.4);
+    background-position: 100% 50%;
+}
+
+.lang-toggle-left:active {
+    transform: scale(0.95);
+}
+
+.lang-toggle-left.active {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 40px rgba(26, 58, 122, 0.4);
+    background-position: 100% 50%;
+}
+
+.lang-toggle-icon {
+    font-size: 1.1rem;
+    animation: spinGlobeLeft 8s linear infinite;
+    display: inline-block;
+}
+
+.lang-toggle-text {
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.lang-toggle-arrow {
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.7);
+    transition: transform 0.3s ease;
+}
+
+.lang-toggle-left.active .lang-toggle-arrow {
+    transform: rotate(180deg);
+}
+
+/* ===== ተቆልቋይ ዝርዝር ===== */
+.lang-dropdown-left {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    min-width: 220px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(226, 232, 240, 0.5);
+    border-radius: 16px;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.15);
+    padding: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-15px) scale(0.95);
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1000;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.lang-dropdown-left.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.lang-dropdown-left::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 20px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-top: 1px solid rgba(226, 232, 240, 0.5);
+    border-left: 1px solid rgba(226, 232, 240, 0.5);
+    transform: rotate(45deg);
+    z-index: -1;
+}
+
+/* ===== እያንዳንዱ ቋንቋ ===== */
+.lang-item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #0f172a;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    border-left: 4px solid transparent;
+    animation: slideDownLeft 0.3s ease-out forwards;
+    opacity: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.lang-item-left:nth-child(1) { animation-delay: 0.02s; }
+.lang-item-left:nth-child(2) { animation-delay: 0.04s; }
+.lang-item-left:nth-child(3) { animation-delay: 0.06s; }
+.lang-item-left:nth-child(4) { animation-delay: 0.08s; }
+.lang-item-left:nth-child(5) { animation-delay: 0.10s; }
+.lang-item-left:nth-child(6) { animation-delay: 0.12s; }
+.lang-item-left:nth-child(7) { animation-delay: 0.14s; }
+.lang-item-left:nth-child(8) { animation-delay: 0.16s; }
+.lang-item-left:nth-child(9) { animation-delay: 0.18s; }
+.lang-item-left:nth-child(10) { animation-delay: 0.20s; }
+
+.lang-item-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--lang-color, #64748b);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 10px;
+}
+
+.lang-item-left:hover {
+    transform: translateX(6px) scale(1.02);
+    border-left-color: var(--lang-border, #3b82f6);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.lang-item-left:hover::before {
+    opacity: 0.08;
+}
+
+.lang-item-left.active {
+    background: var(--lang-color, #1a3a7a);
+    color: white;
+    border-left-color: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    animation: bounceInLeft 0.5s ease-out;
+}
+
+.lang-item-left.active::before {
+    opacity: 1;
+}
+
+.lang-item-left.active:hover {
+    background: var(--lang-hover, #0f172a);
+    transform: translateX(6px) scale(1.02);
+}
+
+.lang-item-code-left {
+    font-weight: 700;
+    font-size: 0.7rem;
+    min-width: 32px;
+    padding: 2px 8px;
+    background: rgba(0,0,0,0.06);
+    border-radius: 6px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.lang-item-left.active .lang-item-code-left {
+    background: rgba(255,255,255,0.2);
+}
+
+.lang-item-name-left {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+}
+
+.lang-item-check-left {
+    font-size: 0.8rem;
+    color: #10b981;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.lang-item-left.active .lang-item-check-left {
+    color: white;
+}
+
+/* ===== ስክሮልባር ===== */
+.lang-dropdown-left::-webkit-scrollbar {
+    width: 4px;
+}
+
+.lang-dropdown-left::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.lang-dropdown-left::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #1a3a7a, #3b82f6);
+    border-radius: 4px;
+}
+
+.lang-dropdown-left::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #0f172a, #1a3a7a);
+}
+
+/* ===== ሞባይል ምላሽ ===== */
+@media (max-width: 768px) {
+    .lang-toggle-left {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+        gap: 6px;
+    }
+    .lang-toggle-text {
+        font-size: 0.7rem;
+    }
+    .lang-dropdown-left {
+        min-width: 180px;
+        left: -5px;
+        padding: 6px;
+        border-radius: 12px;
+    }
+    .lang-item-left {
+        padding: 8px 12px;
+        font-size: 0.75rem;
+        gap: 8px;
+    }
+    .lang-item-code-left {
+        font-size: 0.6rem;
+        min-width: 28px;
+        padding: 1px 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .lang-toggle-left {
+        padding: 5px 10px;
+        font-size: 0.65rem;
+        gap: 4px;
+        border-radius: 40px;
+    }
+    .lang-toggle-text {
+        font-size: 0.6rem;
+        max-width: 32px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .lang-toggle-icon {
+        font-size: 0.9rem;
+    }
+    .lang-toggle-arrow {
+        font-size: 0.5rem;
+    }
+    .lang-dropdown-left {
+        min-width: 160px;
+        left: -5px;
+        padding: 4px;
+        border-radius: 10px;
+        max-height: 350px;
+    }
+    .lang-item-left {
+        padding: 6px 10px;
+        font-size: 0.7rem;
+        gap: 6px;
+        border-radius: 8px;
+    }
+    .lang-item-code-left {
+        font-size: 0.5rem;
+        min-width: 24px;
+        padding: 1px 4px;
+        border-radius: 4px;
+    }
+    .lang-item-check-left {
+        font-size: 0.6rem;
+    }
+}

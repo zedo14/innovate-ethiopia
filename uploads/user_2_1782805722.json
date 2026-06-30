@@ -1,0 +1,34 @@
+[
+    {
+        "id": 1,
+        "fullname": "Super Admin",
+        "email": "admin@innovate.et",
+        "phone": "+251911111111",
+        "location": "Addis Ababa, Ethiopia",
+        "password": "$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC\/.og\/at2.uheWG\/igi",
+        "role": "admin",
+        "fayda_card": "F123456789",
+        "what_i_do": "System Administrator",
+        "created_at": "2026-06-01 10:00:00",
+        "online": false,
+        "status": "active",
+        "profile_image": "",
+        "last_login": null
+    },
+    {
+        "id": 2,
+        "fullname": "xcvnm nj",
+        "email": "zed@3gmail.com",
+        "phone": "+251992116821",
+        "location": "chacha",
+        "password": "$2y$10$tKcMJCepd3rcnLWVR2tgv.MIa9z2VMKE\/tx.cuFFaL7W42H73wfc2",
+        "role": "customer",
+        "fayda_card": "f1234567890",
+        "what_i_do": "web",
+        "created_at": "2026-06-30 09:46:48",
+        "online": true,
+        "status": "active",
+        "profile_image": "",
+        "last_login": "2026-06-30 09:46:59"
+    }
+]

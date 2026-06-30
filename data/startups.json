@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "company": "TechHub Ethiopia",
+        "description": "የቴክኖሎጂ ስታርትአፖች ኢንኩቤተር እና አክስለሬተር",
+        "location": "አዲስ አበባ",
+        "funding": "$500,000",
+        "name": "ብርሃን ካሳ",
+        "created_at": "2026-05-15 10:00:00",
+        "status": "active"
+    },
+    {
+        "id": 2,
+        "company": "AgriTech Solutions",
+        "description": "የግብርና ቴክኖሎጂ ኩባንያ በAI የተደገፈ የግብርና ምክር አገልግሎት",
+        "location": "አዳማ",
+        "funding": "$200,000",
+        "name": "ተስፋዬ ደሳለኝ",
+        "created_at": "2026-05-20 14:00:00",
+        "status": "active"
+    }
+]

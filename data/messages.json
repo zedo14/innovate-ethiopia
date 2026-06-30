@@ -1,0 +1,11 @@
+[
+    {
+        "id": 1,
+        "sender_id": 2,
+        "sender_name": "xcvnm nj",
+        "receiver_id": null,
+        "message": "Hi selam",
+        "timestamp": "2026-06-30 09:48:01",
+        "read": false
+    }
+]
